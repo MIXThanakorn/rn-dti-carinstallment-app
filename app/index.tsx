@@ -16,11 +16,11 @@ export default function Index() {
         source={require("@/assets/images/car_logo.png")}
         style={styles.imglogo}
       />
-      <Text style={[styles.appname, { fontSize: 48 }]}>Smart Auto Loan</Text>
+      <Text style={[styles.appname, { fontSize: 30 }]}>Smart Auto Loan</Text>
       <Text
         style={[
           styles.appname,
-          { fontSize: 16, marginBottom: 30, color: "#ccc" },
+          { fontSize: 16, marginBottom: 18, color: "#ccc" },
         ]}
       >
         การวางแผนสินเชื่อรถยนต์อัจฉริยะ

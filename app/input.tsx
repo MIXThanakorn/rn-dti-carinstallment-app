@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import {
+  Alert,
   ImageBackground,
   KeyboardAvoidingView,
   Platform,
@@ -30,7 +31,7 @@ export default function Input() {
       !selectedDownpaymentOption ||
       !selectedMonthOption
     ) {
-      alert("กรุณากรอกข้อมูลให้ครบ");
+      Alert.alert("กรุณากรอกข้อมูลให้ครบ");
       return;
     }
 
@@ -39,21 +40,24 @@ export default function Input() {
     const downpayment = parseFloat(selectedDownpaymentOption.replace("%", ""));
     const months = parseInt(selectedMonthOption);
 
-    const monthlyPayment =
-      (carValue - carValue * (downpayment / 100)) /
-      (months * (1 - Math.pow(1 + interestRate, -months)));
+    let carDownPayment = carValue * (downpayment / 100);
+
+    let carFinanced = carValue - carDownPayment;
+
+    let totalInterest = carFinanced * interestRate * (months / 12);
+
+    let monthlyPayment = (carFinanced + totalInterest) / months;
 
     router.push({
       pathname: "/result",
       params: {
-        carValue,
-        interestRate,
-        downpayment,
-        months,
-        monthlyPayment,
+        carDownPayment: carDownPayment.toFixed(2),
+        carvalue: Number(carValue.toFixed(2)),
+        totalInterest: totalInterest.toFixed(2),
+        monthlyPayment: monthlyPayment.toFixed(2),
       },
     });
-  }; // ✅ ปิดตรงนี้
+  };
 
   return (
     <KeyboardAvoidingView
@@ -173,7 +177,7 @@ const styles = StyleSheet.create({
   },
   car: {
     height: 200,
-    width: "100%",
+    width: 400,
     resizeMode: "cover",
     paddingHorizontal: 20,
     paddingBottom: 24,
@@ -199,7 +203,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 20,
+    marginTop: 10,
     marginBottom: 20,
     width: "100%",
     height: 60,
@@ -210,7 +214,7 @@ const styles = StyleSheet.create({
     fontFamily: "Kanit_700Bold",
   },
   optionButton: {
-    paddingVertical: 10,
+    paddingVertical: 8,
     paddingHorizontal: 15,
     borderRadius: 20,
     width: 70,
